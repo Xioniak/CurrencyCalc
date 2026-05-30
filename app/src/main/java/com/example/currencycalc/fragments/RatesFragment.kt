@@ -38,7 +38,7 @@ class RatesFragment : Fragment() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val response = ApiClient.api.getLatestRates(base)
-                val rateList = response.rates.toList() // Converts Map to List of Pairs
+                val rateList = response.rates.toList()
                 withContext(Dispatchers.Main) {
                     recyclerView.adapter = RatesAdapter(rateList)
                 }

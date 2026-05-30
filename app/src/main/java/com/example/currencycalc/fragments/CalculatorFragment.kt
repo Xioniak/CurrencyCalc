@@ -24,7 +24,7 @@ class CalculatorFragment : Fragment() {
     private lateinit var spinnerFrom: Spinner
     private lateinit var spinnerTo: Spinner
 
-    private var inputString = "" // Przechowuje wpisywaną kwotę
+    private var inputString = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_calculator, container, false)
@@ -60,13 +60,11 @@ class CalculatorFragment : Fragment() {
         spinnerFrom.adapter = adapter
         spinnerTo.adapter = adapter
 
-        // Ustawienie domyślnych wartości - z USD na PLN
         spinnerFrom.setSelection(currencies.indexOf("USD"))
         spinnerTo.setSelection(currencies.indexOf("PLN"))
     }
 
     private fun setupNumpad(view: View) {
-        // Tablica ID przycisków od 0 do 9 zdefiniowanych w Twoim XML
         val numberIds = intArrayOf(
             R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
             R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
@@ -81,7 +79,7 @@ class CalculatorFragment : Fragment() {
     }
 
     private fun appendNumber(number: String) {
-        if (inputString.length >= 10) return // Zabezpieczenie przed zbyt dużą liczbą
+        if (inputString.length >= 10) return
         inputString += number
         tvInput.text = inputString
     }
@@ -103,10 +101,8 @@ class CalculatorFragment : Fragment() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                // Pobieranie kursów z API dla waluty początkowej
                 val response = ApiClient.api.getLatestRates(fromCurrency)
 
-                // Pobieranie odpowiedniego mnożnika docelowego z mapy kursów
                 val rate = response.rates[toCurrency]
 
                 withContext(Dispatchers.Main) {

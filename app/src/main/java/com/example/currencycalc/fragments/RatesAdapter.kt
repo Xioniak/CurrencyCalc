@@ -21,7 +21,7 @@ class RatesAdapter(private val rates: List<Pair<String, Double>>) : RecyclerView
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.name.text = rates[position].first
-        // Formatowanie do 4 miejsc po przecinku
+
         holder.rate.text = String.format("%.4f", rates[position].second)
     }
 

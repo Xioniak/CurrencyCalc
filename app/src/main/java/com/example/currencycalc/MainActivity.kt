@@ -19,7 +19,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var toolbar: Toolbar // Deklaracja Toolbar
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // ... (Kod Preferencji Motywu pozostaje bez zmian) ...
+
         val prefs = getSharedPreferences("AppPrefs", MODE_PRIVATE)
         val isDarkMode = prefs.getBoolean("isDarkMode", false)
         if (isDarkMode) AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
@@ -28,25 +28,24 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Konfiguracja paska narzędzi i menu wysuwanego
+
         toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar) // Ustaw Toolbar jako pasek akcji
+        setSupportActionBar(toolbar)
 
         drawerLayout = findViewById(R.id.drawerLayout)
         val navView = findViewById<NavigationView>(R.id.navigationView)
 
-        // Tworzenie i konfiguracja toggle, który automatycznie obsługuje ikonę menu
+
         val toggle = ActionBarDrawerToggle(
             this,
             drawerLayout,
             toolbar,
-            R.string.navigation_drawer_open, // Teksty pomocnicze, musisz je dodać do strings.xml
-            R.string.navigation_drawer_close // Teksty pomocnicze
+            R.string.navigation_drawer_open,
+            R.string.navigation_drawer_close
         )
-        drawerLayout.addDrawerListener(toggle) // Dodaj toggle jako słuchacza do drawer
-        toggle.syncState() // Zsynchronizuj stan toggle z drawer
+        drawerLayout.addDrawerListener(toggle)
+        toggle.syncState()
 
-        // ... (Reszta kodu onCreate pozostaje bez zmian) ...
         if (savedInstanceState == null) {
             loadFragment(CalculatorFragment())
             navView.setCheckedItem(R.id.nav_calculator)
@@ -63,7 +62,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Dodaj tę metodę, aby obsłużyć kliknięcie ikony "hamburgera" w ActionBar
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             drawerLayout.openDrawer(GravityCompat.START)

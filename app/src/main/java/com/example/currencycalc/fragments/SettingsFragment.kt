@@ -31,7 +31,7 @@ class SettingsFragment : Fragment() {
         }
 
         // Setup Spinner
-        val currencies = arrayOf("USD", "EUR", "PLN", "GBP") // Add more as needed
+        val currencies = arrayOf("USD", "EUR", "PLN", "GBP")
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, currencies)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerCurrency.adapter = adapter
@@ -39,8 +39,6 @@ class SettingsFragment : Fragment() {
         val currentDefault = prefs.getString("defaultCurrency", "USD")
         spinnerCurrency.setSelection(currencies.indexOf(currentDefault))
 
-        // Save on selection logic can be handled via a "Save" button or listener
-        // Simplified: Save when leaving fragment
         return view
     }
 
